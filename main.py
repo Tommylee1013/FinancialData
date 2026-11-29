@@ -30,6 +30,7 @@ from src.jobs_xlsx.trendforce.get_dx_comp_index import collect_trendforce_indust
 from src.jobs_xlsx.cfm.get_cfm_comp_index import collect_cfm_industry_data
 from src.jobs_xlsx.cfm.get_cfm_price_index import collect_cfm_price_index_data
 from src.jobs_api.commodity.get_commodity_index import collect_commodity_index_data
+from src.jobs_api.commodity.get_commodity_futures import collect_commodity_futures_data
 from src.jobs_xlsx.industry.get_industry_data import collect_industry_data
 from src.jobs_xlsx.market.get_market_index_data import collect_market_index_data
 from src.jobs_xlsx.fixed_income.get_fixed_income_index_data import collect_fixed_income_index_data
@@ -150,6 +151,7 @@ def yfinance_main() -> None :
 
 def commodity_main() -> None :
     collect_commodity_index_data()
+    collect_commodity_futures_data()
     return None
 
 def industry_main() -> None :

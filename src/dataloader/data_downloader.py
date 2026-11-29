@@ -17,6 +17,7 @@ def get_data_from_tradingview(
     tz_cleansing: bool = False,
     session_duration_map: dict[str, tuple[int, int]] | None = None,
     duplicate_index_method: str = "last",  # "last", "first", "mean"
+    output_symbols: list[str] | None = None,
 ) -> pd.DataFrame:
     """
     TradingView(tvDatafeed)로부터 가격데이터 import
@@ -52,6 +53,8 @@ def get_data_from_tradingview(
 
     Notes
     - column이 str이면 multi_level_index 설정은 의미가 거의 없고, 그냥 (columns=tickers)로 반환.
+    - output_symbols를 주면 결과 컬럼 키를 조회 ticker 대신 별칭으로 반환합니다.
+      같은 원본 ticker를 서로 다른 exchange에서 조회할 때 구분하는 용도입니다.
     """
 
     def _shift_index_by_session_duration(
@@ -98,14 +101,21 @@ def get_data_from_tradingview(
                 "duplicate_index_method must be one of ['last', 'first', 'mean']"
             )
 
+    if len(tickers) != len(exchange):
+        raise ValueError("tickers와 exchange 길이가 같아야 합니다.")
+    if output_symbols is None:
+        output_symbols = tickers
+    elif len(output_symbols) != len(tickers):
+        raise ValueError("output_symbols 길이는 tickers와 같아야 합니다.")
+
     tv = TvDatafeed()
-    iterator = tqdm(list(zip(tickers, exchange)), disable=not verbose)
+    iterator = tqdm(list(zip(tickers, exchange, output_symbols)), disable=not verbose)
 
     ohlcv_cols = ["open", "high", "low", "close", "volume"]
     frames: list[pd.DataFrame] = []
     series_list: list[pd.Series] = []
 
-    for ticker, exch in iterator:
+    for ticker, exch, output_symbol in iterator:
         got = False
 
         for attempt in range(num_trials):
@@ -150,7 +160,7 @@ def get_data_from_tradingview(
                     temp2 = _remove_duplicate_index(temp2)
 
                     temp2.columns = pd.MultiIndex.from_product(
-                        [[ticker], temp2.columns.tolist()],
+                        [[output_symbol], temp2.columns.tolist()],
                         names=["ticker", "field"],
                     )
                     frames.append(temp2)
@@ -163,7 +173,7 @@ def get_data_from_tradingview(
                         )
 
                     series = temp[col].copy()
-                    series.name = ticker
+                    series.name = output_symbol
 
                     # pd.concat(series_list, axis=1)에서 터지는 것을 방지
                     series = _remove_duplicate_index(series)

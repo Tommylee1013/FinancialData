@@ -1,4 +1,5 @@
 import pandas as pd
+import re
 
 from datetime import timezone, timedelta
 
@@ -20,6 +21,7 @@ def parse_utc_offset(
     "UTC+1"   -> UTC+1
     "utc+09"  -> UTC+9
     "utc-5"   -> UTC-5
+    "utc+5:30" -> UTC+5:30
     1         -> UTC+1
     9         -> UTC+9
     -5        -> UTC-5
@@ -56,17 +58,21 @@ def parse_utc_offset(
             return timezone.utc
 
         value = value.replace("UTC", "")
-
-        try:
-            hours = int(value)
-
-        except ValueError as exc:
+        match = re.fullmatch(r"([+-]?)(\d{1,2})(?::?(\d{2}))?", value)
+        if not match:
             raise ValueError(
-                "tz must be like 'utc', 'utc+1', 'UTC+9', 'utc-5', 1, 9, or -5."
-            ) from exc
+                "tz must be an offset such as 'UTC+9', 'UTC-5', or 'UTC+5:30'."
+            )
+        sign_text, hours_text, minutes_text = match.groups()
+        hours = int(hours_text)
+        minutes = int(minutes_text or 0)
+        if minutes >= 60 or hours > 23:
+            raise ValueError("timezone offset must be less than 24 hours and minute component below 60")
+        sign = -1 if sign_text == "-" else 1
+        total_minutes = sign * (hours * 60 + minutes)
 
         return timezone(
-            timedelta(hours=hours)
+            timedelta(minutes=total_minutes)
         )
 
     raise TypeError(
@@ -147,9 +153,13 @@ def normalize_utc_offset_for_parsing(
         elif value.startswith("+"):
             value = value[1:]
 
-        hours = int(value)
-
-        return f"{sign}{hours:02d}:00"
+        match = re.fullmatch(r"(\d{1,2})(?::?(\d{2}))?", value)
+        if not match:
+            raise ValueError(f"invalid UTC offset: {value!r}")
+        hours, minutes = int(match.group(1)), int(match.group(2) or 0)
+        if minutes >= 60 or hours > 23:
+            raise ValueError(f"invalid UTC offset: {value!r}")
+        return f"{sign}{hours:02d}:{minutes:02d}"
 
     return result.map(convert)
 

@@ -41,6 +41,7 @@
   --sidebar-accent-foreground: #374151;
   --sidebar-border: rgba(0,0,0,0.08);
   --sidebar-ring: #93C5FD;
+  --surface-shadow: 0 2px 10px rgba(15, 23, 42, 0.045), 0 1px 2px rgba(15, 23, 42, 0.035);
 }
 
 /* Scale the dashboard progressively on high-density and 4K workspaces. */
@@ -57,6 +58,50 @@
 @media (min-width: 3200px) {
   :root { --font-size: 20px; }
   .max-w-screen-2xl { max-width: 3400px !important; }
+}
+
+/* Shared Toss-inspired surface treatment for every Research and Tools page. */
+main .bg-card.border.border-border.rounded,
+main .bg-card.border.border-border.rounded-lg,
+main .bg-card.border.border-border.rounded-xl,
+main .bg-card.border.border-border.rounded-2xl {
+  border-radius: 1rem;
+  box-shadow: var(--surface-shadow);
+  transition: border-color 160ms ease, box-shadow 160ms ease, transform 160ms ease;
+}
+
+main .bg-card.border.border-border.rounded h3,
+main .bg-card.border.border-border.rounded-lg h3,
+main .bg-card.border.border-border.rounded-xl h3,
+main .bg-card.border.border-border.rounded-2xl h3 {
+  font-weight: 700;
+  letter-spacing: -0.015em;
+}
+
+main table thead th {
+  font-size: 0.6875rem;
+  font-weight: 700;
+  letter-spacing: 0.055em;
+  text-transform: uppercase;
+}
+
+main table tbody tr {
+  transition: background-color 140ms ease;
+}
+
+main table tbody td {
+  padding-block: 0.7rem;
+}
+
+/* Bring older compact tab stacks closer to the more spacious Futures & Options rhythm. */
+main .max-w-screen-2xl.space-y-4 > * + * {
+  margin-block-start: 1.25rem;
+}
+
+@media (min-width: 640px) {
+  main .max-w-screen-2xl.space-y-4 > * + * {
+    margin-block-start: 1.5rem;
+  }
 }
 
 .dark {
@@ -98,6 +143,7 @@
   --sidebar-accent-foreground: #CBD5E1;
   --sidebar-border: rgba(255,255,255,0.08);
   --sidebar-ring: #3B82F6;
+  --surface-shadow: 0 1px 3px rgba(0, 0, 0, 0.18), 0 0 0 1px rgba(255, 255, 255, 0.015);
 }
 
 @theme inline {

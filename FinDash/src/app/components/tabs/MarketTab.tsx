@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { ChevronRight, Newspaper } from "lucide-react";
+import { ChevronRight } from "lucide-react";
 import { MiniLineChart } from "../CandlestickChart";
 import { TimeSeriesChart } from "../TimeSeriesChart";
 import {
@@ -18,35 +18,22 @@ const countries = [
   { id: 'CN', label: 'Greater China', flag: '🇨🇳', indexCountries: ['CN', 'HK'] },
 ] as const;
 
-function FngGauge({ value, label }: { value: number; label: string }) {
-  const pct = Math.max(0, Math.min(100, value)) / 100;
-  const color = value < 25 ? '#DC2626' : value < 45 ? '#F97316' : value < 55 ? '#EAB308' : value < 75 ? '#84CC16' : '#16A34A';
-  const cx = 80, cy = 72, r = 58;
-  const startAngle = -180; const endAngle = 0;
-  const toRad = (deg: number) => (deg * Math.PI) / 180;
-  const arcPath = (s: number, e: number) => {
-    const x1 = cx + r * Math.cos(toRad(s));
-    const y1 = cy + r * Math.sin(toRad(s));
-    const x2 = cx + r * Math.cos(toRad(e));
-    const y2 = cy + r * Math.sin(toRad(e));
-    return `M ${x1} ${y1} A ${r} ${r} 0 0 1 ${x2} ${y2}`;
-  };
-  const needleX = cx + (r - 8) * Math.cos(toRad(startAngle + pct * 180));
-  const needleY = cy + (r - 8) * Math.sin(toRad(startAngle + pct * 180));
-
-  return (
-    <div className="flex min-h-[178px] flex-col items-center justify-start pt-1">
-      <svg width={160} height={78} className="overflow-visible" aria-label={`Fear and Greed Index: ${value}`}>
-        <path d={arcPath(-180, 0)} fill="none" stroke="var(--muted)" strokeWidth={12} />
-        <path d={arcPath(-180, startAngle + pct * 180)} fill="none" stroke={color} strokeWidth={12} />
-        <line x1={cx} y1={cy} x2={needleX} y2={needleY} stroke="var(--foreground)" strokeWidth={2} strokeLinecap="round" />
-        <circle cx={cx} cy={cy} r={4} fill="var(--foreground)" />
-      </svg>
-      <div className="mt-2 font-mono text-2xl font-bold leading-none" style={{ color }}>{fmt(value, 2)}</div>
-      <span className="mt-2 text-sm font-semibold leading-none" style={{ color }}>{label}</span>
-      <span className="mt-2 text-xs text-muted-foreground">CNN Fear &amp; Greed Index</span>
+function FearGreedBar({ value, label }: { value: number; label: string }) {
+  const position = Math.max(0, Math.min(100, value));
+  return <div className="w-full py-3" role="img" aria-label={`CNN Fear and Greed Index: ${fmt(value, 0)}, ${label}`}>
+    <div className="flex items-end justify-between gap-3">
+      <div><div className="text-4xl font-bold tracking-tight tabular-nums text-foreground">{fmt(value, 0)}</div><div className="mt-1 text-sm font-semibold text-primary">{label}</div></div>
+      <div className="pb-1 text-right text-xs text-muted-foreground">CNN Fear &amp; Greed<br/>Index</div>
     </div>
-  );
+    <div className="mt-5 flex items-center gap-3" aria-hidden="true">
+      <span className="text-xs font-medium text-muted-foreground">0</span>
+      <div className="relative h-3 flex-1 rounded-full bg-gradient-to-r from-red-500 via-orange-400 via-yellow-300 to-green-500">
+        <span className="absolute left-0 top-1/2 h-5 w-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-[3px] border-white bg-slate-900 shadow-md dark:border-card dark:bg-white" style={{ left: `${position}%` }} />
+      </div>
+      <span className="text-xs font-medium text-muted-foreground">100</span>
+    </div>
+    <div className="mt-2 flex justify-between px-5 text-[11px] font-medium text-muted-foreground"><span>Extreme fear</span><span>Neutral</span><span>Extreme greed</span></div>
+  </div>;
 }
 
 export function MarketTab() {
@@ -55,6 +42,7 @@ export function MarketTab() {
   const countryConfig = countries.find(item => item.id === country) ?? countries[0];
   const filteredIndices = marketIndices.filter(index => countryConfig.indexCountries.includes(index.country as never));
   const sectors = sectorDataByCountry[country] ?? [];
+  const featuredVolatility = volatilityIndices.filter(index => ['vix', 'vkospi', 'move'].includes(index.id));
   const selectCountry = (next: typeof countries[number]) => {
     setCountry(next.id);
     const first = marketIndices.find(index => next.indexCountries.includes(index.country as never));
@@ -69,11 +57,16 @@ export function MarketTab() {
           <span className="mr-1.5">{item.flag}</span>{item.label}
         </button>)}
       </div>
-      <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
+      <div className="grid grid-cols-1 gap-5 xl:grid-cols-3">
 
-        {/* Left: Index selector + chart */}
-        <div className="xl:col-span-2 space-y-3">
+        {/* Main market view and sentiment sections */}
+        <div className="space-y-6 xl:col-span-2">
           {/* Index list */}
+          <section>
+          <div className="mb-3">
+            <h3 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">Index Performance</h3>
+            <p className="mt-1 text-sm text-muted-foreground">Major benchmarks across the selected markets</p>
+          </div>
           <div className="bg-card border border-border rounded overflow-hidden">
             <div className="max-h-[443px] overflow-auto">
               <table className="w-full text-xs">
@@ -117,9 +110,10 @@ export function MarketTab() {
               </table>
             </div>
           </div>
+          </section>
 
           {/* Candlestick Chart */}
-          <div className="bg-card border border-border rounded p-3">
+          <section className="bg-card border border-border rounded p-4 sm:p-5">
             <div className="flex items-center justify-between mb-2">
               <div>
                 <span className="text-sm font-bold text-foreground">{selectedIdx.flag} {selectedIdx.name}</span>
@@ -133,7 +127,7 @@ export function MarketTab() {
               </div>
             </div>
             <TimeSeriesChart key={selectedIdx.id} data={ohlcData} height={480} initialMode="candle" initialMonths={3}/>
-          </div>
+          </section>
 
           {/* Country sector board */}
           {country !== 'ALL' && <div className="bg-card border border-border rounded overflow-hidden">
@@ -159,99 +153,95 @@ export function MarketTab() {
               {!sectors.length && <div className="p-8 text-center text-xs text-muted-foreground">No sector series available for this market.</div>}
             </div>
           </div>}
+
+          <div className="space-y-6">
+            <section>
+              <div className="mb-3">
+                <h3 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">Volatility</h3>
+                <p className="mt-1 text-sm text-muted-foreground">Key equity and bond-market risk gauges</p>
+              </div>
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {featuredVolatility.map(v => {
+                  const up = v.change >= 0;
+                  const color = up ? '#DC2626' : '#16A34A';
+                  return <button key={v.id} onClick={() => openDetail('volatility', v.id)} className="rounded-2xl border border-border bg-card p-4 text-left shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md sm:p-5">
+                    <div className="flex items-start justify-between gap-2"><div><div className="text-sm font-bold text-foreground">{v.name}</div><div className="mt-1 text-xs text-muted-foreground">{v.desc}</div></div><ChevronRight size={15} className="mt-0.5 text-muted-foreground"/></div>
+                    <div className="mt-4 flex items-baseline justify-between gap-2"><span className="text-2xl font-bold tracking-tight tabular-nums text-foreground">{fmt(v.value)}</span><span className={`text-xs font-semibold tabular-nums ${up ? 'text-down' : 'text-up'}`}>{up ? '+' : ''}{fmt(v.change)} ({up ? '+' : ''}{fmt(v.changePct)}%)</span></div>
+                    <div className="mt-3"><MiniLineChart data={v.trend} width={300} height={64} color={color} fill={false}/></div>
+                    <div className="mt-2 flex justify-between text-[11px] text-muted-foreground"><span>30-day trend</span><span>Range {fmt(v.low)}–{fmt(v.high)}</span></div>
+                  </button>;
+                })}
+              </div>
+
+              <div className="mt-5">
+                <h4 className="mb-2 text-sm font-bold tracking-tight text-foreground">Volatility Index List</h4>
+                <div className="overflow-hidden rounded-2xl border border-border bg-card shadow-sm">
+                  {volatilityIndices.map(v => {
+                    const up = v.change >= 0;
+                    const lvl = v.value < 15 ? 'Low' : v.value < 25 ? 'Moderate' : 'High';
+                    const lvlColor = v.value < 15 ? 'text-up' : v.value < 25 ? 'text-yellow-500' : 'text-down';
+                    return <button key={v.id} onClick={() => openDetail('volatility', v.id)} className="flex w-full items-center justify-between gap-3 border-b border-border px-4 py-3.5 text-left last:border-0 hover:bg-accent sm:px-5">
+                      <span className="min-w-0"><span className="flex items-center gap-2 text-sm font-semibold text-foreground">{v.name}<span className={`rounded px-1.5 py-0.5 text-[9px] ${(v as any).asOf ? 'bg-green-500/10 text-up' : 'bg-secondary text-muted-foreground'}`}>{(v as any).asOf ? 'DB' : 'SAMPLE'}</span></span><span className="mt-1 block text-xs text-muted-foreground">{v.desc}</span></span>
+                      <span className="shrink-0 text-right"><span className={`block font-mono text-sm font-bold ${lvlColor}`}>{fmt(v.value)}</span><span className={`mt-1 block text-xs font-mono ${up ? 'text-up' : 'text-down'}`}>{up ? '+' : ''}{fmt(v.change)} <span className={lvlColor}>· {lvl}</span></span></span>
+                    </button>;
+                  })}
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <div className="mb-3">
+                <h3 className="text-lg font-bold tracking-tight text-foreground sm:text-xl">Investor Sentiment</h3>
+                <p className="mt-1 text-sm text-muted-foreground">Fear, greed, and positioning indicators</p>
+              </div>
+              <div className="grid grid-cols-1 gap-4 xl:grid-cols-[1.1fr_0.9fr]">
+                <div onClick={() => openDetail('sentiment', 'fear-greed')} className="cursor-pointer rounded-2xl border border-border bg-card p-4 shadow-sm transition-colors hover:bg-accent sm:p-5" role="button" tabIndex={0}>
+                  {sentimentData.fng.connected !== false ? <FearGreedBar value={sentimentData.fng.value ?? 0} label={sentimentData.fng.label}/> : <div className="py-8 text-sm text-muted-foreground">Fear &amp; Greed data unavailable</div>}
+                </div>
+                <div className="rounded-2xl border border-border bg-card p-4 shadow-sm sm:p-5">
+                  <button onClick={() => openDetail('sentiment', 'aaii')} className="w-full rounded-xl p-2 text-left transition-colors hover:bg-accent">
+                    <span className="mb-3 flex items-center justify-between text-sm font-bold text-foreground">AAII Sentiment Survey<ChevronRight size={14} className="text-muted-foreground"/></span>
+                    <span className="flex gap-2 text-xs">
+                      <span className="flex-1 text-center"><span className="block font-mono font-bold text-up">{fmt(sentimentData.aaii.bullish, 1)}%</span><span className="mt-1 block text-muted-foreground">Bullish</span></span>
+                      <span className="flex-1 text-center"><span className="block font-mono font-bold text-foreground">{fmt(sentimentData.aaii.neutral, 1)}%</span><span className="mt-1 block text-muted-foreground">Neutral</span></span>
+                      <span className="flex-1 text-center"><span className="block font-mono font-bold text-down">{fmt(sentimentData.aaii.bearish, 1)}%</span><span className="mt-1 block text-muted-foreground">Bearish</span></span>
+                    </span>
+                  </button>
+                  <div className="mt-3 grid grid-cols-2 gap-3 border-t border-border pt-3">
+                    <button onClick={() => openDetail('sentiment', 'naaim')} className="rounded-xl p-2 text-left hover:bg-accent"><span className="block text-xs text-muted-foreground">NAAIM Exposure</span><span className="mt-1 block font-mono text-base font-bold text-foreground">{fmt(sentimentData.naaim.value, 1)}</span></button>
+                    <div className="rounded-xl p-2 text-right"><span className="block text-xs text-muted-foreground">Put / Call Ratio</span><span className="mt-1 block font-mono text-base font-bold text-foreground">{fmt(sentimentData.putcall.value, 2)}</span>{sentimentData.putcall.connected === false && <span className="text-[9px] text-muted-foreground">Not in database</span>}</div>
+                  </div>
+                </div>
+              </div>
+            </section>
+          </div>
         </div>
 
-        {/* Right: Volatility + Sentiment + News */}
-        <div className="space-y-3">
-
-          {/* Volatility */}
-          <div className="bg-card border border-border rounded p-3">
-            <div className="text-xs font-bold text-foreground mb-2">Volatility Indices</div>
-            <div className="space-y-2">
-              {volatilityIndices.map(v => {
-                const up = v.change >= 0;
-                const lvl = v.value < 15 ? 'Low' : v.value < 25 ? 'Moderate' : 'High';
-                const lvlColor = v.value < 15 ? 'text-up' : v.value < 25 ? 'text-yellow-500' : 'text-down';
-                return (
-                  <div key={v.id} onClick={() => openDetail('volatility', v.id)} className="flex items-center justify-between py-1 border-b border-border last:border-0 cursor-pointer hover:bg-accent px-1 rounded">
-                    <div>
-                      <div className="text-xs font-semibold text-foreground flex items-center gap-1.5">{v.name}<span className={`text-[8px] px-1 rounded ${(v as any).asOf ? 'bg-green-500/10 text-up' : 'bg-secondary text-muted-foreground'}`}>{(v as any).asOf ? 'DB' : 'SAMPLE'}</span></div>
-                      <div className="text-[10px] text-muted-foreground">{v.desc}</div>
-                    </div>
-                    <div className="text-right">
-                      <div className={`text-sm font-mono font-bold ${lvlColor}`}>{fmt(v.value)}</div>
-                      <div className={`text-[10px] font-mono ${up ? 'text-up' : 'text-down'}`}>
-                        {up ? '+' : ''}{fmt(v.change)} <span className={lvlColor}>({lvl})</span>
-                      </div>
-                    </div>
-                  </div>
-                );
-              })}
+        {/* Right rail: news only */}
+        <aside className="xl:col-span-1">
+          <section>
+            <div className="mb-3">
+              <h3 className="text-lg font-bold tracking-tight text-foreground">Latest News</h3>
+              <p className="mt-1 text-sm text-muted-foreground">Headlines and market context</p>
             </div>
-          </div>
-
-          {/* Sentiment */}
-          <div className="bg-card border border-border rounded p-3">
-            <div className="text-xs font-bold text-foreground mb-3">Market Sentiment Indicators</div>
-            <div onClick={() => openDetail('sentiment', 'fear-greed')} className="flex justify-center mb-3 rounded cursor-pointer hover:bg-accent transition-colors" role="button" tabIndex={0}>
-              {sentimentData.fng.connected !== false ? <FngGauge value={sentimentData.fng.value ?? 0} label={sentimentData.fng.label} /> : <div className="py-6 text-xs text-muted-foreground">Fear &amp; Greed data unavailable</div>}
-            </div>
-            <div className="space-y-2 border-t border-border pt-2">
-              <div onClick={() => openDetail('sentiment', 'aaii')} className="rounded p-1 cursor-pointer hover:bg-accent transition-colors" role="button" tabIndex={0}>
-              <div className="text-[10px] font-semibold text-muted-foreground mb-1 flex items-center justify-between"><span>AAII Sentiment Survey</span><ChevronRight size={12}/></div>
-              <div className="flex gap-2 text-[11px]">
-                <div className="flex-1 text-center">
-                  <div className="text-up font-mono font-bold">{fmt(sentimentData.aaii.bullish, 1)}%</div>
-                  <div className="text-muted-foreground">Bullish</div>
-                </div>
-                <div className="flex-1 text-center">
-                  <div className="text-muted-foreground font-mono font-bold">{fmt(sentimentData.aaii.neutral, 1)}%</div>
-                  <div className="text-muted-foreground">Neutral</div>
-                </div>
-                <div className="flex-1 text-center">
-                  <div className="text-down font-mono font-bold">{fmt(sentimentData.aaii.bearish, 1)}%</div>
-                  <div className="text-muted-foreground">Bearish</div>
-                </div>
-              </div>
-              </div>
-              <div className="border-t border-border pt-2 flex justify-between items-center">
-                <div onClick={() => openDetail('sentiment', 'naaim')} className="rounded p-1 cursor-pointer hover:bg-accent transition-colors" role="button" tabIndex={0}>
-                  <div className="text-[10px] text-muted-foreground flex items-center gap-1">NAAIM Exposure <ChevronRight size={11}/></div>
-                  <div className="text-sm font-mono font-bold text-foreground">{fmt(sentimentData.naaim.value, 1)}</div>
-                </div>
-                <div className="text-right">
-                  <div className="text-[10px] text-muted-foreground">Put/Call Ratio</div>
-                  <div className="text-sm font-mono font-bold text-foreground">{fmt(sentimentData.putcall.value, 2)}</div>
-                  {sentimentData.putcall.connected === false && <div className="text-[8px] text-muted-foreground">Not in database</div>}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* News */}
-          <div className="bg-card border border-border rounded p-3">
-            <div className="flex items-center gap-1.5 mb-2">
-              <Newspaper size={12} className="text-primary" />
-              <span className="text-xs font-bold text-foreground">Latest News Feed</span>
-            </div>
-            <div className="space-y-2">
+            <div className="space-y-3">
               {newsFeed.map(n => (
-                <div key={n.id} className="border-b border-border pb-1.5 last:border-0 last:pb-0">
-                  <div className="flex items-center gap-1.5 mb-0.5">
-                    <span className="text-[10px] font-mono text-muted-foreground">{n.time}</span>
-                    <span className="text-[10px] bg-secondary text-muted-foreground px-1 rounded">{n.source}</span>
-                    <span className={`text-[10px] px-1 rounded ${
+                <article key={n.id} className="rounded-2xl border border-border bg-card p-4 shadow-sm transition-all hover:-translate-y-0.5 hover:shadow-md sm:p-5">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-full bg-secondary px-2.5 py-1 text-xs font-semibold text-foreground">{n.source}</span>
+                    <span className="text-xs font-mono text-muted-foreground">{n.time}</span>
+                    <span className={`ml-auto rounded-full px-2.5 py-1 text-[11px] font-semibold ${
                       n.sentiment === 'positive' ? 'bg-green-100 text-up dark:bg-green-950/30' :
                       n.sentiment === 'negative' ? 'bg-red-100 text-down dark:bg-red-950/30' :
                       'bg-secondary text-muted-foreground'
                     }`}>{n.tag}</span>
                   </div>
-                  <p className="text-xs text-foreground leading-tight">{n.title}</p>
-                </div>
+                  <p className="mt-3 text-sm font-semibold leading-6 text-foreground sm:text-base">{n.title}</p>
+                </article>
               ))}
             </div>
-          </div>
-        </div>
+          </section>
+        </aside>
       </div>
     </div>
   );

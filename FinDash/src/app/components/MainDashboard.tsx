@@ -292,10 +292,12 @@ function BenchmarkBoard() {
 
 function MarketQuoteBoard({ groups }: { groups: Array<{ label: string; items: typeof marketIndices }> }) {
   return <div className="bg-card border border-border rounded-lg overflow-hidden shadow-sm">
-    <div className="hidden md:grid grid-cols-[minmax(170px,1.4fr)_115px_105px_105px_105px_105px_105px_minmax(100px,1fr)] px-4 py-2 bg-secondary/70 border-b border-border text-[9px] uppercase tracking-wider text-muted-foreground font-semibold">
+    <div className="max-h-[min(68vh,600px)] overflow-auto">
+    <div className="md:min-w-[910px]">
+    <div className="sticky top-0 z-10 hidden md:grid grid-cols-[minmax(170px,1.4fr)_115px_105px_105px_105px_105px_105px_minmax(100px,1fr)] px-4 py-2 bg-secondary/95 backdrop-blur border-b border-border text-[9px] uppercase tracking-wider text-muted-foreground font-semibold">
       <span>Index</span><span className="text-right">Last</span><span className="text-right">Change</span><span className="text-right">Change %</span><span className="text-right">High</span><span className="text-right">Low</span><span className="text-right">Volume</span><span className="text-right">30D Trend</span>
     </div>
-    <div className="max-h-[443px] overflow-y-auto">{groups.map(group => <React.Fragment key={group.label}>
+    {groups.map(group => <React.Fragment key={group.label}>
       <div className="px-4 py-2 bg-secondary/40 border-t first:border-t-0 border-border text-[10px] font-semibold text-muted-foreground">{group.label}</div>
       {group.items.map(idx => {
         const up = idx.changePct >= 0;
@@ -310,7 +312,9 @@ function MarketQuoteBoard({ groups }: { groups: Array<{ label: string; items: ty
           <span className="hidden md:flex justify-end"><MiniLineChart data={idx.trend.slice(-30)} width={100} height={26} color={up ? '#16A34A' : '#DC2626'} fill={false}/></span>
         </button>;
       })}
-    </React.Fragment>)}</div>
+    </React.Fragment>)}
+    </div>
+    </div>
   </div>;
 }
 
@@ -353,7 +357,7 @@ export function MainDashboard({ setActiveTab }: { setActiveTab: (tab: Tab) => vo
       <RepresentativeMarkets />
 
       <section className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_320px]">
-        <div>
+        <div className="min-w-0">
         <SectionHeader
           title="Markets"
           subtitle="Major indices by region"
@@ -368,7 +372,7 @@ export function MainDashboard({ setActiveTab }: { setActiveTab: (tab: Tab) => vo
           { label: 'Greater China', items: asiaIdx },
         ]} />
         </div>
-        <div><div className="mb-3"><h2 className="text-sm font-semibold">Today</h2><div className="mt-0.5 text-xs text-muted-foreground">Risk and economic context</div></div><MarketSignals /></div>
+        <div className="min-w-0"><div className="mb-3"><h2 className="text-sm font-semibold">Today</h2><div className="mt-0.5 text-xs text-muted-foreground">Risk and economic context</div></div><MarketSignals /></div>
       </section>
 
       <section>

@@ -6,7 +6,7 @@ import {
 } from "lucide-react";
 import { dashboardConnection } from "../data/mockData";
 
-type Tab = 'home' | 'stocks' | 'market' | 'foreign-exchange' | 'fixed-income' | 'fedwatch' | 'supply-chain' | 'macro' | 'commodities' | 'industry' | 'asset-allocation' | 'structural-breaks' | 'ai-research';
+type Tab = 'home' | 'stocks' | 'market' | 'futures-options' | 'foreign-exchange' | 'fixed-income' | 'fedwatch' | 'supply-chain' | 'macro' | 'commodities' | 'industry' | 'asset-allocation' | 'structural-breaks' | 'ai-research';
 
 interface NavBarProps {
   activeTab: Tab;
@@ -27,6 +27,7 @@ const groups: { label: string; items: NavItem[] }[] = [
   ]},
   { label: 'Research', items: [
     { id: 'market', label: 'Market', description: 'Indices & sentiment', icon: <Activity size={17} /> },
+    { id: 'futures-options', label: 'Futures & Options', description: 'Index derivatives', icon: <BarChart3 size={17} /> },
     { id: 'foreign-exchange', label: 'Foreign Exchange', description: 'Currencies & FX', icon: <CircleDollarSign size={17} /> },
     { id: 'fixed-income', label: 'Fixed Income', description: 'Yields & swaps', icon: <TrendingUp size={17} /> },
     { id: 'supply-chain', label: 'Supply Chain', description: 'Freight & logistics', icon: <Globe2 size={17} /> },

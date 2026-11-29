@@ -198,14 +198,30 @@ def _metadata_catalog(con, table: str, asset_classes: list[str]) -> dict[str, di
     """Return metadata rows that also have an observable series in the requested table."""
     existing = {row[0].upper(): row[0] for row in con.execute(f"select distinct symbol from {table} where symbol is not null").fetchall()}
     rows = con.execute("""
-      select symbol, country, name, category, sub_category, unit, frequency, source
+      select symbol, country, name, category, sub_category, unit, frequency, source, exchange, instrument_type
       from metadata.instrument_master
       where symbol is not null and lower(asset_class) in (select unnest(?))
       order by id
     """, [[value.lower() for value in asset_classes]]).fetchall()
+    commodity_futures = "commodity" in {value.lower() for value in asset_classes}
+    futures_exchanges: dict[str, set[str]] = {}
+    if commodity_futures:
+        for row in rows:
+            symbol, _, _, _, _, _, _, _, exchange, instrument_type = row
+            if str(instrument_type or "").strip().lower() == "futures":
+                futures_exchanges.setdefault(str(symbol).upper(), set()).add(str(exchange or "").upper())
     output = {}
-    for symbol, country, name, category, sub_category, unit, frequency, source in rows:
-        actual_symbol = existing.get(str(symbol).upper())
+    for symbol, country, name, category, sub_category, unit, frequency, source, exchange, instrument_type in rows:
+        metadata_symbol = str(symbol).upper()
+        stored_symbol = metadata_symbol
+        if (commodity_futures
+                and str(instrument_type or "").strip().lower() == "futures"
+                and len(futures_exchanges.get(metadata_symbol, set())) > 1):
+            # market.commodity_data's established PK is (dates, time, tz,
+            # symbol), so qualify cross-venue duplicate tickers in the same
+            # way as the downloader while retaining the exchange as a field.
+            stored_symbol = f"{metadata_symbol}__{str(exchange or '').upper()}"
+        actual_symbol = existing.get(stored_symbol)
         if not actual_symbol or actual_symbol in output:
             continue
         code, flag = COUNTRY_CODES.get(country, (str(country or "Global")[:2].upper(), "🌐"))
@@ -214,6 +230,7 @@ def _metadata_catalog(con, table: str, asset_classes: list[str]) -> dict[str, di
             "country": code, "countryName": country or "Global", "flag": flag,
             "category": category or asset_classes[0].title(), "subCategory": sub_category or "",
             "unit": unit or "", "frequency": frequency or "", "source": source or "",
+            "exchange": exchange or "", "instrumentType": instrument_type or "",
         }
     return output
 

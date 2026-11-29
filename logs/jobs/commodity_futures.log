@@ -1,0 +1,48 @@
+2026-11-28 14:07:17 | INFO | commodity_futures_job | Starting commodity futures download.
+2026-11-28 14:07:17 | WARNING | commodity_futures_job | SYMBOL_RAW missing; falling back to SYMBOL for ['LIT']
+2026-11-28 14:07:17 | WARNING | commodity_futures_job | 동일 SYMBOL/EXCHANGE 메타데이터 중복 제거 | duplicate_rows=1
+2026-11-28 14:07:17 | INFO | commodity_futures_job | Commodity futures targets prepared | unique_contracts=53 | exchanges=['CAPITALCOM', 'CBOT', 'CMC', 'CME', 'COMEX', 'ICEEUR', 'ICEUS', 'LME', 'MCX', 'MYX', 'NCDEX', 'NYMEX', 'NZX', 'SHFE', 'TOCOM', 'ZCE']
+2026-11-29 19:14:56 | WARNING | commodity_futures_job | SYMBOL_RAW missing; falling back to SYMBOL for ['LIT']
+2026-11-29 19:14:56 | WARNING | commodity_futures_job | 동일 SYMBOL/EXCHANGE 메타데이터 중복 제거 | duplicate_rows=1
+2026-11-29 19:15:53 | INFO | commodity_futures_job | Starting commodity futures download.
+2026-11-29 19:15:53 | WARNING | commodity_futures_job | SYMBOL_RAW missing; falling back to SYMBOL for ['LIT']
+2026-11-29 19:15:53 | WARNING | commodity_futures_job | 동일 SYMBOL/EXCHANGE 메타데이터 중복 제거 | duplicate_rows=1
+2026-11-29 19:15:53 | INFO | commodity_futures_job | Commodity futures targets prepared | unique_contracts=53 | exchanges=['CAPITALCOM', 'CBOT', 'CMC', 'CME', 'COMEX', 'ICEEUR', 'ICEUS', 'LME', 'MCX', 'MYX', 'NCDEX', 'NYMEX', 'NZX', 'SHFE', 'TOCOM', 'ZCE']
+2026-11-29 19:20:39 | WARNING | commodity_futures_job | TradingView did not return data for 8 contracts: ['CARBON', 'GF__ICEEUR', 'LIT', 'NICKEL', 'PB', 'SN', 'SR', 'ZINC']
+2026-11-29 19:25:02 | WARNING | commodity_futures_job | SYMBOL_RAW missing; falling back to SYMBOL for ['LIT']
+2026-11-29 19:25:02 | WARNING | commodity_futures_job | 동일 SYMBOL/EXCHANGE 메타데이터 중복 제거 | duplicate_rows=1
+2026-11-29 19:25:17 | WARNING | commodity_futures_job | SYMBOL_RAW missing; falling back to SYMBOL for ['LIT']
+2026-11-29 19:25:17 | WARNING | commodity_futures_job | 동일 SYMBOL/EXCHANGE 메타데이터 중복 제거 | duplicate_rows=1
+2026-11-29 19:25:17 | WARNING | commodity_futures_job | Duplicate normalized daily bars reduced to latest source timestamp | duplicate_rows=6
+2026-11-29 19:25:27 | WARNING | commodity_futures_job | SYMBOL_RAW missing; falling back to SYMBOL for ['LIT']
+2026-11-29 19:25:27 | WARNING | commodity_futures_job | 동일 SYMBOL/EXCHANGE 메타데이터 중복 제거 | duplicate_rows=1
+2026-11-29 19:25:27 | WARNING | commodity_futures_job | Duplicate normalized daily bars reduced to latest source timestamp | duplicate_rows=6
+2026-11-29 19:25:43 | INFO | commodity_futures_job | Starting commodity futures download.
+2026-11-29 19:25:43 | WARNING | commodity_futures_job | SYMBOL_RAW missing; falling back to SYMBOL for ['LIT']
+2026-11-29 19:25:43 | WARNING | commodity_futures_job | 동일 SYMBOL/EXCHANGE 메타데이터 중복 제거 | duplicate_rows=1
+2026-11-29 19:25:43 | INFO | commodity_futures_job | Commodity futures targets prepared | unique_contracts=53 | exchanges=['CAPITALCOM', 'CBOT', 'CMC', 'CME', 'COMEX', 'ICEEUR', 'ICEUS', 'LME', 'MCX', 'MYX', 'NCDEX', 'NYMEX', 'NZX', 'SHFE', 'TOCOM', 'ZCE']
+2026-11-29 19:27:53 | WARNING | commodity_futures_job | TradingView did not return data for 8 contracts: ['CARBON', 'GF__ICEEUR', 'LIT', 'NICKEL', 'PB', 'SN', 'SR', 'ZINC']
+2026-11-29 19:28:34 | WARNING | commodity_futures_job | SYMBOL_RAW missing; falling back to SYMBOL for ['LIT']
+2026-11-29 19:28:34 | WARNING | commodity_futures_job | 동일 SYMBOL/EXCHANGE 메타데이터 중복 제거 | duplicate_rows=1
+2026-11-29 19:28:34 | WARNING | commodity_futures_job | Duplicate normalized daily bars reduced to latest source timestamp | duplicate_rows=6
+2026-11-29 19:28:48 | INFO | commodity_futures_job | Starting commodity futures download.
+2026-11-29 19:28:48 | WARNING | commodity_futures_job | SYMBOL_RAW missing; falling back to SYMBOL for ['LIT']
+2026-11-29 19:28:48 | WARNING | commodity_futures_job | 동일 SYMBOL/EXCHANGE 메타데이터 중복 제거 | duplicate_rows=1
+2026-11-29 19:28:48 | INFO | commodity_futures_job | Commodity futures targets prepared | unique_contracts=53 | exchanges=['CAPITALCOM', 'CBOT', 'CMC', 'CME', 'COMEX', 'ICEEUR', 'ICEUS', 'LME', 'MCX', 'MYX', 'NCDEX', 'NYMEX', 'NZX', 'SHFE', 'TOCOM', 'ZCE']
+2026-11-29 19:34:00 | WARNING | commodity_futures_job | TradingView did not return data for 8 contracts: ['CARBON', 'GF__ICEEUR', 'LIT', 'NICKEL', 'PB', 'SN', 'SR', 'ZINC']
+2026-11-29 19:34:03 | WARNING | commodity_futures_job | Duplicate normalized daily bars reduced to latest source timestamp | duplicate_rows=1976
+2026-11-29 19:34:03 | INFO | commodity_futures_job | Commodity futures persisted | parquet=data_warehouse/raw/commodity/index/commodity_futures.parquet | rows=190702 | symbols=45 | missing_symbols=['CARBON', 'GF__ICEEUR', 'LIT', 'NICKEL', 'PB', 'SN', 'SR', 'ZINC'] | db_rows_before=53400 | db_rows_after=244102
+2026-11-29 22:37:07 | INFO | commodity_futures_job | Starting commodity futures download.
+2026-11-29 22:37:07 | WARNING | commodity_futures_job | SYMBOL_RAW missing; falling back to SYMBOL for ['LIT']
+2026-11-29 22:37:07 | WARNING | commodity_futures_job | 동일 SYMBOL/EXCHANGE 메타데이터 중복 제거 | duplicate_rows=1
+2026-11-29 22:37:07 | INFO | commodity_futures_job | Commodity futures targets prepared | unique_contracts=53 | exchanges=['CAPITALCOM', 'CBOT', 'CMC', 'CME', 'COMEX', 'ICEEUR', 'ICEUS', 'LME', 'MCX', 'MYX', 'NCDEX', 'NYMEX', 'NZX', 'SHFE', 'TOCOM', 'ZCE']
+2026-11-29 22:39:26 | WARNING | commodity_futures_job | TradingView did not return data for 8 contracts: ['CARBON', 'GF__ICEEUR', 'LIT', 'NICKEL', 'PB', 'SN', 'SR', 'ZINC']
+2026-11-29 22:39:29 | WARNING | commodity_futures_job | Duplicate normalized daily bars reduced to latest source timestamp | duplicate_rows=1976
+2026-11-29 22:39:29 | INFO | commodity_futures_job | Commodity futures persisted | parquet=data_warehouse/raw/commodity/index/commodity_futures.parquet | rows=190702 | symbols=45 | missing_symbols=['CARBON', 'GF__ICEEUR', 'LIT', 'NICKEL', 'PB', 'SN', 'SR', 'ZINC'] | db_rows_before=244102 | db_rows_after=244102
+2026-11-29 23:28:09 | INFO | commodity_futures_job | Starting commodity futures download.
+2026-11-29 23:28:10 | WARNING | commodity_futures_job | SYMBOL_RAW missing; falling back to SYMBOL for ['LIT']
+2026-11-29 23:28:10 | WARNING | commodity_futures_job | 동일 SYMBOL/EXCHANGE 메타데이터 중복 제거 | duplicate_rows=1
+2026-11-29 23:28:10 | INFO | commodity_futures_job | Commodity futures targets prepared | unique_contracts=53 | exchanges=['CAPITALCOM', 'CBOT', 'CMC', 'CME', 'COMEX', 'ICEEUR', 'ICEUS', 'LME', 'MCX', 'MYX', 'NCDEX', 'NYMEX', 'NZX', 'SHFE', 'TOCOM', 'ZCE']
+2026-11-29 23:30:49 | WARNING | commodity_futures_job | TradingView did not return data for 8 contracts: ['CARBON', 'GF__ICEEUR', 'LIT', 'NICKEL', 'PB', 'SN', 'SR', 'ZINC']
+2026-11-29 23:30:55 | WARNING | commodity_futures_job | Duplicate normalized daily bars reduced to latest source timestamp | duplicate_rows=2428
+2026-11-29 23:30:56 | INFO | commodity_futures_job | Commodity futures persisted | parquet=data_warehouse/raw/commodity/index/commodity_futures.parquet | rows=363496 | symbols=45 | missing_symbols=['CARBON', 'GF__ICEEUR', 'LIT', 'NICKEL', 'PB', 'SN', 'SR', 'ZINC'] | db_rows_before=244102 | db_rows_after=416896

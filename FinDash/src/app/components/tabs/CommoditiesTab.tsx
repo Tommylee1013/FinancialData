@@ -7,7 +7,7 @@ import { openDetail } from "../../detailNavigation";
 
 const fmt = (v: number, d = 2) => v.toLocaleString('en-US', { minimumFractionDigits: d, maximumFractionDigits: d });
 
-const categories = ['All', 'Energy', 'Precious Metals', 'Base Metals', 'Industrial'];
+const commodityCategories = () => [...new Set(commodities.map(item => item.category).filter(Boolean))];
 
 function BoardRow({ c, isSelected, onClick }: { c: typeof commodities[0]; isSelected: boolean; onClick: () => void }) {
   const up = c.changePct >= 0;
@@ -20,6 +20,7 @@ function BoardRow({ c, isSelected, onClick }: { c: typeof commodities[0]; isSele
         <span className={`px-1.5 py-0.5 rounded text-[10px] font-medium bg-secondary text-muted-foreground`}>{c.category}</span>
       </td>
       <td className="px-3 py-2 font-semibold text-foreground">{c.name}</td>
+      <td className="px-3 py-2 font-mono text-muted-foreground text-[10px]">{(c as any).exchange ?? '—'}</td>
       <td className="px-3 py-2 font-mono text-muted-foreground text-[10px]">{c.unit}</td>
       <td className="px-3 py-2 font-mono font-bold text-foreground">{fmt(c.value)}</td>
       <td className={`px-3 py-2 font-mono font-semibold ${up ? 'text-up' : 'text-down'}`}>
@@ -49,7 +50,7 @@ function DetailPanel({ c }: { c: typeof commodities[0] }) {
       <div className="flex items-start justify-between">
         <div>
           <h2 className="text-base font-bold text-foreground">{c.name}</h2>
-          <div className="text-xs text-muted-foreground">{c.category} · {c.unit}</div>
+          <div className="text-xs text-muted-foreground">{c.category} · {(c as any).exchange ?? '—'} · {c.unit}</div>
         </div>
         <div className="text-right">
           <div className="text-2xl font-mono font-bold text-foreground">{fmt(c.value)}</div>
@@ -98,7 +99,7 @@ function CommodityOverview() {
 }
 
 function CommodityCategoryPulse() {
-  const cats = categories.slice(1).map(category => {
+  const cats = commodityCategories().map(category => {
     const items = commodities.filter(item => item.category === category);
     const avg = items.length ? items.reduce((sum, item) => sum + item.changePct, 0) / items.length : 0;
     return { category, items, avg };
@@ -112,7 +113,9 @@ function CommodityCategoryPulse() {
 export function CommoditiesTab() {
   const [filter, setFilter] = useState('All');
   const [search, setSearch] = useState('');
-  const [selected, setSelected] = useState(commodities[0]);
+  const [selectedId, setSelectedId] = useState(commodities[0]?.id ?? '');
+  const categories = ['All', ...commodityCategories()];
+  const selected = commodities.find(item => item.id === selectedId) ?? commodities[0];
 
   const filtered = commodities.filter(c =>
     (filter === 'All' || c.category === filter) &&
@@ -142,7 +145,7 @@ export function CommoditiesTab() {
         ))}
       </div>
 
-      <CommodityOverview />
+      {commodities.length > 0 && <CommodityOverview />}
 
       <div className="grid grid-cols-1 xl:grid-cols-3 gap-4">
         <div className="xl:col-span-2">
@@ -151,17 +154,17 @@ export function CommoditiesTab() {
               <table className="w-full text-xs">
                 <thead className="sticky top-0 z-10 bg-secondary">
                   <tr>
-                    {['Category', 'Commodity', 'Unit', 'Price', 'Change', 'Change%', 'High', 'Low', 'Trend'].map(h => (
+                    {['Category', 'Commodity', 'Exchange', 'Unit', 'Price', 'Change', 'Change%', 'High', 'Low', 'Trend'].map(h => (
                       <th key={h} className="text-left px-3 py-2 text-muted-foreground font-semibold whitespace-nowrap">{h}</th>
                     ))}
                   </tr>
                 </thead>
                 <tbody>
                   {filtered.map(c => (
-                    <BoardRow key={c.id} c={c} isSelected={selected.id === c.id} onClick={() => setSelected(c)} />
+                    <BoardRow key={c.id} c={c} isSelected={selected?.id === c.id} onClick={() => setSelectedId(c.id)} />
                   ))}
                   {filtered.length === 0 && (
-                    <tr><td colSpan={9} className="px-3 py-8 text-center text-muted-foreground text-xs">No results found</td></tr>
+                    <tr><td colSpan={10} className="px-3 py-8 text-center text-muted-foreground text-xs">No results found</td></tr>
                   )}
                 </tbody>
               </table>
@@ -170,10 +173,10 @@ export function CommoditiesTab() {
         </div>
 
         <div>
-          <DetailPanel c={selected} />
+          {selected ? <DetailPanel c={selected} /> : <div className="rounded border border-border bg-card p-6 text-center text-xs text-muted-foreground">No commodity data loaded.</div>}
         </div>
       </div>
-      <CommodityCategoryPulse />
+      {commodities.length > 0 && <CommodityCategoryPulse />}
     </div>
   );
 }
