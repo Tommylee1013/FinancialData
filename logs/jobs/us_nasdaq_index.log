@@ -119,3 +119,5 @@
 2026-11-28 14:01:01 | INFO | us_nasdaq_index_job | All of US market (Exchange : NASDAQ) index data_lake has been downloaded.
 2026-11-29 22:30:15 | INFO | us_nasdaq_index_job | starting download US market (Exchange : NASDAQ) index data_lake.
 2026-11-29 22:30:45 | INFO | us_nasdaq_index_job | All of US market (Exchange : NASDAQ) index data_lake has been downloaded.
+2026-12-02 01:22:58 | INFO | us_nasdaq_index_job | starting download US market (Exchange : NASDAQ) index data_lake.
+2026-12-02 01:23:16 | INFO | us_nasdaq_index_job | All of US market (Exchange : NASDAQ) index data_lake has been downloaded.
