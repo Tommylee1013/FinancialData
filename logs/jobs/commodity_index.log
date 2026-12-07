@@ -250,3 +250,19 @@
 2026-12-02 01:23:42 | INFO | commodity_index_job | Commodity index metadata loaded | symbols=12 | excluded_symbols=['DJCI']
 2026-12-02 01:23:42 | INFO | commodity_index_job | Commodity index download target prepared | tickers=12 | exchanges=['DJ', 'SPCFD', 'TVC']
 2026-12-02 01:29:27 | INFO | commodity_index_job | All commodity index data_lake has been downloaded | output_path=data_warehouse/raw/commodity/index/commodity_index.parquet | rows=11898 | symbols=1
+2026-12-03 01:52:06 | INFO | commodity_index_job | Starting download commodity index data_lake.
+2026-12-03 01:52:06 | INFO | commodity_index_job | Commodity index metadata loaded | symbols=12 | excluded_symbols=['DJCI']
+2026-12-03 01:52:06 | INFO | commodity_index_job | Commodity index download target prepared | tickers=12 | exchanges=['DJ', 'SPCFD', 'TVC']
+2026-12-03 01:57:52 | INFO | commodity_index_job | All commodity index data_lake has been downloaded | output_path=data_warehouse/raw/commodity/index/commodity_index.parquet | rows=11899 | symbols=1
+2026-12-05 01:23:38 | INFO | commodity_index_job | Starting download commodity index data_lake.
+2026-12-05 01:23:38 | INFO | commodity_index_job | Commodity index metadata loaded | symbols=12 | excluded_symbols=['DJCI']
+2026-12-05 01:23:38 | INFO | commodity_index_job | Commodity index download target prepared | tickers=12 | exchanges=['DJ', 'SPCFD', 'TVC']
+2026-12-05 01:29:25 | INFO | commodity_index_job | All commodity index data_lake has been downloaded | output_path=data_warehouse/raw/commodity/index/commodity_index.parquet | rows=11901 | symbols=1
+2026-12-06 22:58:43 | INFO | commodity_index_job | Starting download commodity index data_lake.
+2026-12-06 22:58:43 | INFO | commodity_index_job | Commodity index metadata loaded | symbols=12 | excluded_symbols=['DJCI']
+2026-12-06 22:58:43 | INFO | commodity_index_job | Commodity index download target prepared | tickers=12 | exchanges=['DJ', 'SPCFD', 'TVC']
+2026-12-06 23:04:24 | INFO | commodity_index_job | All commodity index data_lake has been downloaded | output_path=data_warehouse/raw/commodity/index/commodity_index.parquet | rows=11902 | symbols=1
+2026-12-08 01:22:01 | INFO | commodity_index_job | Starting download commodity index data_lake.
+2026-12-08 01:22:01 | INFO | commodity_index_job | Commodity index metadata loaded | symbols=12 | excluded_symbols=['DJCI']
+2026-12-08 01:22:01 | INFO | commodity_index_job | Commodity index download target prepared | tickers=12 | exchanges=['DJ', 'SPCFD', 'TVC']
+2026-12-08 01:27:44 | INFO | commodity_index_job | All commodity index data_lake has been downloaded | output_path=data_warehouse/raw/commodity/index/commodity_index.parquet | rows=11902 | symbols=1

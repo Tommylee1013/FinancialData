@@ -2987,3 +2987,97 @@ _duckdb.TransactionException: TransactionContext Error: Current transaction is a
 2026-12-02 01:32:59 | INFO | src.dataloader.build_db | Database validation completed | index_null_keys=0 | commodity_null_keys=0 | macro_null_keys=0 | freight_null_keys=0 | volatility_null_keys=0 | industry_null_keys=0 | industry_index_null_keys=0 | fx_null_keys=0 | fixed_income_null_key=0 | behavior_null_keys=0 | index_duplicate_groups=0 | commodity_duplicate_groups=0 | macro_duplicate_groups=0 | freight_duplicate_groups=0volatility_duplicate_groups=0 | industury_duplicate_groups=0 | industry_index_duplicates_groups=0 | fx_duplicates_groups=0 | fixed_income_duplicates_groups=0 | behavior_duplicates_groups=0 | 
 2026-12-02 01:32:59 | INFO | src.dataloader.build_db | DuckDB build job completed successfully | metadata_rows=961 | index_rows=588395 | commodity_rows=416981 | macro_rows=26008 | freight_rows=188855 | volatility_rows=116411 | industry_rows=46967 | industry_index_rows=239202 | fx_index_rows=217571 | fixed_income_rows=123661 | fixed_income_index_rows=7626 | behavior_rows=22867 | 
 2026-12-02 01:32:59 | INFO | src.dataloader.build_db | DuckDB connection closed.
+2026-12-03 02:00:25 | INFO | src.dataloader.build_db | Table merged | table=market.commodity_data | inserted=45 | updated=44 | unchanged=363503
+2026-12-03 02:00:25 | INFO | src.dataloader.build_db | Commodity table synchronized | table=market.commodity_data | files=1 | rows=417026
+2026-12-05 01:31:56 | INFO | src.dataloader.build_db | Table merged | table=market.commodity_data | inserted=89 | updated=36 | unchanged=363534
+2026-12-05 01:31:56 | INFO | src.dataloader.build_db | Commodity table synchronized | table=market.commodity_data | files=1 | rows=417115
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | DuckDB build job started | database=/Users/tommy/Desktop/Pycharm/FinancialData/database/alternative_data.duckdb
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | Parquet file discovery completed | index_files=6 | commodity_files=2 | macro_files=55 | freight_files=6 | fixed_income_index_files=1
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=index | files=6
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=commodity | files=2
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=macro | files=55
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=freight | files=6
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=risk | files=2
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=industry | files=2
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=industry | files=3
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=fx | files=1
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=fixed_income | files=1
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=fixed_income_index | files=1
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=behavior | files=1
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | DuckDB connection opened | database=/Users/tommy/Desktop/Pycharm/FinancialData/database/alternative_data.duckdb
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | DuckDB schemas created or verified | schemas=metadata,market,macro,freight,industry,fixed_income,behavior
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | Loading metadata Excel file | path=/Users/tommy/Desktop/Pycharm/FinancialData/data_lake/metadata.xlsx
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | Table merged | table=metadata.instrument_master | inserted=0 | updated=0 | unchanged=961
+2026-12-05 01:37:27 | INFO | src.dataloader.build_db | Metadata table synchronized | table=metadata.instrument_master | rows=961
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Table merged | table=market.index_data | inserted=277 | updated=30 | unchanged=500243
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Index table synchronized | table=market.index_data | files=6 | rows=588672
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Table merged | table=market.commodity_data | inserted=3 | updated=0 | unchanged=375557
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Commodity table synchronized | table=market.commodity_data | files=2 | rows=417118
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Table merged | table=macro.macro_data | inserted=0 | updated=0 | unchanged=26008
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Macro table synchronized | table=macro.macro_data | files=55 | rows=26008
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Table merged | table=freight.freight_data | inserted=433 | updated=0 | unchanged=188855
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Freight table synchronized | table=freight.freight_data | files=6 | rows=189288
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Table merged | table=market.volatility_data | inserted=69 | updated=18 | unchanged=116393
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Volatility Index table synchronized | table=market.volatility_data | files=2 | rows=116480
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Table merged | table=industry.components_data | inserted=234 | updated=0 | unchanged=46967
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Industry Components table synchronized | table=industry.components_data | files=2 | rows=47201
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Table merged | table=industry.index_data | inserted=47 | updated=13 | unchanged=239189
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Industry Index table synchronized | table=industry.index_data | files=3 | rows=239249
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Table merged | table=market.fx_data | inserted=84 | updated=27 | unchanged=217384
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | FX table synchronized | table=market.fx_data | files=1 | rows=217655
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Table merged | table=fixed_income.fixed_income_data | inserted=0 | updated=0 | unchanged=123661
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Fixed Income table synchronized | table=fixed_income.fixed_income_data | files=1 | rows=123661
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Table merged | table=fixed_income.index_data | inserted=6 | updated=0 | unchanged=7626
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Fixed-income index table synchronized | table=fixed_income.index_data | files=1 | rows=7632
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Table merged | table=behavior.behavior_data | inserted=30 | updated=905 | unchanged=21959
+2026-12-05 01:37:28 | INFO | src.dataloader.build_db | Behavior table synchronized | table=behavior.behavior_data | files=1 | rows=22897
+2026-12-05 01:37:29 | INFO | src.dataloader.build_db | Database validation completed | index_null_keys=0 | commodity_null_keys=0 | macro_null_keys=0 | freight_null_keys=0 | volatility_null_keys=0 | industry_null_keys=0 | industry_index_null_keys=0 | fx_null_keys=0 | fixed_income_null_key=0 | behavior_null_keys=0 | index_duplicate_groups=0 | commodity_duplicate_groups=0 | macro_duplicate_groups=0 | freight_duplicate_groups=0volatility_duplicate_groups=0 | industury_duplicate_groups=0 | industry_index_duplicates_groups=0 | fx_duplicates_groups=0 | fixed_income_duplicates_groups=0 | behavior_duplicates_groups=0 | 
+2026-12-05 01:37:29 | INFO | src.dataloader.build_db | DuckDB build job completed successfully | metadata_rows=961 | index_rows=588672 | commodity_rows=417118 | macro_rows=26008 | freight_rows=189288 | volatility_rows=116480 | industry_rows=47201 | industry_index_rows=239249 | fx_index_rows=217655 | fixed_income_rows=123661 | fixed_income_index_rows=7632 | behavior_rows=22897 | 
+2026-12-05 01:37:29 | INFO | src.dataloader.build_db | DuckDB connection closed.
+2026-12-06 23:06:54 | INFO | src.dataloader.build_db | Table merged | table=market.commodity_data | inserted=7 | updated=34 | unchanged=363625
+2026-12-06 23:06:54 | INFO | src.dataloader.build_db | Commodity table synchronized | table=market.commodity_data | files=1 | rows=417125
+2026-12-08 01:30:15 | INFO | src.dataloader.build_db | Table merged | table=market.commodity_data | inserted=37 | updated=109 | unchanged=363546
+2026-12-08 01:30:15 | INFO | src.dataloader.build_db | Commodity table synchronized | table=market.commodity_data | files=1 | rows=417162
+2026-12-08 01:40:32 | INFO | src.dataloader.build_db | DuckDB build job started | database=/Users/tommy/Desktop/Pycharm/FinancialData/database/alternative_data.duckdb
+2026-12-08 01:40:32 | INFO | src.dataloader.build_db | Parquet file discovery completed | index_files=6 | commodity_files=2 | macro_files=55 | freight_files=6 | fixed_income_index_files=1
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=index | files=6
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=commodity | files=2
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=macro | files=55
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=freight | files=6
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=risk | files=2
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=industry | files=2
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=industry | files=3
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=fx | files=1
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=fixed_income | files=1
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=fixed_income_index | files=1
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Parquet schema validation completed | data_type=behavior | files=1
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | DuckDB connection opened | database=/Users/tommy/Desktop/Pycharm/FinancialData/database/alternative_data.duckdb
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | DuckDB schemas created or verified | schemas=metadata,market,macro,freight,industry,fixed_income,behavior
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Loading metadata Excel file | path=/Users/tommy/Desktop/Pycharm/FinancialData/data_lake/metadata.xlsx
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Table merged | table=metadata.instrument_master | inserted=0 | updated=0 | unchanged=961
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Metadata table synchronized | table=metadata.instrument_master | rows=961
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Table merged | table=market.index_data | inserted=100 | updated=30 | unchanged=505102
+2026-12-08 01:40:33 | INFO | src.dataloader.build_db | Index table synchronized | table=market.index_data | files=6 | rows=588772
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Table merged | table=market.commodity_data | inserted=1 | updated=0 | unchanged=375593
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Commodity table synchronized | table=market.commodity_data | files=2 | rows=417163
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Table merged | table=macro.macro_data | inserted=82 | updated=35 | unchanged=25956
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Macro table synchronized | table=macro.macro_data | files=55 | rows=26090
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Table merged | table=freight.freight_data | inserted=118 | updated=0 | unchanged=189288
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Freight table synchronized | table=freight.freight_data | files=6 | rows=189406
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Table merged | table=market.volatility_data | inserted=23 | updated=18 | unchanged=116462
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Volatility Index table synchronized | table=market.volatility_data | files=2 | rows=116503
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Table merged | table=industry.components_data | inserted=141 | updated=0 | unchanged=47201
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Industry Components table synchronized | table=industry.components_data | files=2 | rows=47342
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Table merged | table=industry.index_data | inserted=15 | updated=13 | unchanged=239236
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Industry Index table synchronized | table=industry.index_data | files=3 | rows=239264
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Table merged | table=market.fx_data | inserted=28 | updated=30 | unchanged=217460
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | FX table synchronized | table=market.fx_data | files=1 | rows=217683
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Table merged | table=fixed_income.fixed_income_data | inserted=0 | updated=0 | unchanged=123661
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Fixed Income table synchronized | table=fixed_income.fixed_income_data | files=1 | rows=123661
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Table merged | table=fixed_income.index_data | inserted=2 | updated=0 | unchanged=7632
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Fixed-income index table synchronized | table=fixed_income.index_data | files=1 | rows=7634
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Table merged | table=behavior.behavior_data | inserted=1 | updated=0 | unchanged=22894
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Behavior table synchronized | table=behavior.behavior_data | files=1 | rows=22898
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | Database validation completed | index_null_keys=0 | commodity_null_keys=0 | macro_null_keys=0 | freight_null_keys=0 | volatility_null_keys=0 | industry_null_keys=0 | industry_index_null_keys=0 | fx_null_keys=0 | fixed_income_null_key=0 | behavior_null_keys=0 | index_duplicate_groups=0 | commodity_duplicate_groups=0 | macro_duplicate_groups=0 | freight_duplicate_groups=0volatility_duplicate_groups=0 | industury_duplicate_groups=0 | industry_index_duplicates_groups=0 | fx_duplicates_groups=0 | fixed_income_duplicates_groups=0 | behavior_duplicates_groups=0 | 
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | DuckDB build job completed successfully | metadata_rows=961 | index_rows=588772 | commodity_rows=417163 | macro_rows=26090 | freight_rows=189406 | volatility_rows=116503 | industry_rows=47342 | industry_index_rows=239264 | fx_index_rows=217683 | fixed_income_rows=123661 | fixed_income_index_rows=7634 | behavior_rows=22898 | 
+2026-12-08 01:40:34 | INFO | src.dataloader.build_db | DuckDB connection closed.

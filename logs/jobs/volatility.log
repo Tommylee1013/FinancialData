@@ -302,3 +302,23 @@
 2026-12-02 01:31:45 | INFO | src.jobs_api.risk.get_volatility_index | TradingView request prepared | tickers=24
 2026-12-02 01:32:41 | INFO | src.jobs_api.risk.get_volatility_index | TradingView data_lake collected | rows=9448 | columns=115
 2026-12-02 01:32:42 | INFO | src.jobs_api.risk.get_volatility_index | Volatility Parquet saved | output_path=/Users/tommy/Desktop/Pycharm/FinancialData/data_warehouse/raw/risk/volatility.parquet | rows=99940
+2026-12-03 02:00:25 | INFO | src.jobs_api.risk.get_volatility_index | Volatility data_lake job started | metadata_path=/Users/tommy/Desktop/Pycharm/FinancialData/data_lake/metadata.xlsx
+2026-12-03 02:00:25 | INFO | src.jobs_api.risk.get_volatility_index | Volatility metadata loaded | symbols=24 | excluded_countries=['Europe', 'Japan']
+2026-12-03 02:00:25 | INFO | src.jobs_api.risk.get_volatility_index | TradingView request prepared | tickers=24
+2026-12-03 02:01:19 | INFO | src.jobs_api.risk.get_volatility_index | TradingView data_lake collected | rows=9449 | columns=115
+2026-12-03 02:01:20 | INFO | src.jobs_api.risk.get_volatility_index | Volatility Parquet saved | output_path=/Users/tommy/Desktop/Pycharm/FinancialData/data_warehouse/raw/risk/volatility.parquet | rows=99963
+2026-12-05 01:31:56 | INFO | src.jobs_api.risk.get_volatility_index | Volatility data_lake job started | metadata_path=/Users/tommy/Desktop/Pycharm/FinancialData/data_lake/metadata.xlsx
+2026-12-05 01:31:56 | INFO | src.jobs_api.risk.get_volatility_index | Volatility metadata loaded | symbols=24 | excluded_countries=['Europe', 'Japan']
+2026-12-05 01:31:56 | INFO | src.jobs_api.risk.get_volatility_index | TradingView request prepared | tickers=24
+2026-12-05 01:32:40 | INFO | src.jobs_api.risk.get_volatility_index | TradingView data_lake collected | rows=9451 | columns=115
+2026-12-05 01:32:41 | INFO | src.jobs_api.risk.get_volatility_index | Volatility Parquet saved | output_path=/Users/tommy/Desktop/Pycharm/FinancialData/data_warehouse/raw/risk/volatility.parquet | rows=100009
+2026-12-06 23:06:54 | INFO | src.jobs_api.risk.get_volatility_index | Volatility data_lake job started | metadata_path=/Users/tommy/Desktop/Pycharm/FinancialData/data_lake/metadata.xlsx
+2026-12-06 23:06:54 | INFO | src.jobs_api.risk.get_volatility_index | Volatility metadata loaded | symbols=24 | excluded_countries=['Europe', 'Japan']
+2026-12-06 23:06:54 | INFO | src.jobs_api.risk.get_volatility_index | TradingView request prepared | tickers=24
+2026-12-06 23:07:45 | INFO | src.jobs_api.risk.get_volatility_index | TradingView data_lake collected | rows=9451 | columns=115
+2026-12-06 23:07:46 | INFO | src.jobs_api.risk.get_volatility_index | Volatility Parquet saved | output_path=/Users/tommy/Desktop/Pycharm/FinancialData/data_warehouse/raw/risk/volatility.parquet | rows=100011
+2026-12-08 01:30:15 | INFO | src.jobs_api.risk.get_volatility_index | Volatility data_lake job started | metadata_path=/Users/tommy/Desktop/Pycharm/FinancialData/data_lake/metadata.xlsx
+2026-12-08 01:30:15 | INFO | src.jobs_api.risk.get_volatility_index | Volatility metadata loaded | symbols=24 | excluded_countries=['Europe', 'Japan']
+2026-12-08 01:30:15 | INFO | src.jobs_api.risk.get_volatility_index | TradingView request prepared | tickers=24
+2026-12-08 01:30:59 | INFO | src.jobs_api.risk.get_volatility_index | TradingView data_lake collected | rows=9452 | columns=115
+2026-12-08 01:30:59 | INFO | src.jobs_api.risk.get_volatility_index | Volatility Parquet saved | output_path=/Users/tommy/Desktop/Pycharm/FinancialData/data_warehouse/raw/risk/volatility.parquet | rows=100032

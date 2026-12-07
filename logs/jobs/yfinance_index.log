@@ -364,3 +364,27 @@
 2026-12-02 01:23:16 | INFO | yfinance_index_job | yfinance download started | tickers=16
 2026-12-02 01:23:18 | INFO | yfinance_index_job | yfinance download completed | rows=25353 | columns=80
 2026-12-02 01:23:19 | INFO | yfinance_index_job | All yfinance index data_lake has been downloaded | output_path=data_warehouse/raw/index/yfinance_index.parquet | rows=74685 | symbols=16
+2026-12-03 01:51:29 | INFO | yfinance_index_job | Starting download yfinance index data_lake.
+2026-12-03 01:51:29 | INFO | yfinance_index_job | yfinance index metadata loaded | symbols=16
+2026-12-03 01:51:29 | INFO | yfinance_index_job | yfinance index download target prepared | tickers=16
+2026-12-03 01:51:29 | INFO | yfinance_index_job | yfinance download started | tickers=16
+2026-12-03 01:51:30 | INFO | yfinance_index_job | yfinance download completed | rows=20992 | columns=80
+2026-12-03 01:51:32 | INFO | yfinance_index_job | All yfinance index data_lake has been downloaded | output_path=data_warehouse/raw/index/yfinance_index.parquet | rows=70099 | symbols=14
+2026-12-05 01:23:09 | INFO | yfinance_index_job | Starting download yfinance index data_lake.
+2026-12-05 01:23:09 | INFO | yfinance_index_job | yfinance index metadata loaded | symbols=16
+2026-12-05 01:23:09 | INFO | yfinance_index_job | yfinance index download target prepared | tickers=16
+2026-12-05 01:23:09 | INFO | yfinance_index_job | yfinance download started | tickers=16
+2026-12-05 01:23:11 | INFO | yfinance_index_job | yfinance download completed | rows=20994 | columns=80
+2026-12-05 01:23:12 | INFO | yfinance_index_job | All yfinance index data_lake has been downloaded | output_path=data_warehouse/raw/index/yfinance_index.parquet | rows=70110 | symbols=13
+2026-12-06 22:58:13 | INFO | yfinance_index_job | Starting download yfinance index data_lake.
+2026-12-06 22:58:13 | INFO | yfinance_index_job | yfinance index metadata loaded | symbols=16
+2026-12-06 22:58:13 | INFO | yfinance_index_job | yfinance index download target prepared | tickers=16
+2026-12-06 22:58:13 | INFO | yfinance_index_job | yfinance download started | tickers=16
+2026-12-06 22:58:14 | INFO | yfinance_index_job | yfinance download completed | rows=25356 | columns=80
+2026-12-06 22:58:16 | INFO | yfinance_index_job | All yfinance index data_lake has been downloaded | output_path=data_warehouse/raw/index/yfinance_index.parquet | rows=74703 | symbols=16
+2026-12-08 01:21:26 | INFO | yfinance_index_job | Starting download yfinance index data_lake.
+2026-12-08 01:21:26 | INFO | yfinance_index_job | yfinance index metadata loaded | symbols=16
+2026-12-08 01:21:26 | INFO | yfinance_index_job | yfinance index download target prepared | tickers=16
+2026-12-08 01:21:26 | INFO | yfinance_index_job | yfinance download started | tickers=16
+2026-12-08 01:21:27 | INFO | yfinance_index_job | yfinance download completed | rows=25357 | columns=80
+2026-12-08 01:21:28 | INFO | yfinance_index_job | All yfinance index data_lake has been downloaded | output_path=data_warehouse/raw/index/yfinance_index.parquet | rows=74709 | symbols=16
