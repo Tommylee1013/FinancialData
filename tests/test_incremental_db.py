@@ -114,7 +114,9 @@ class FedPolicyUpsertTests(unittest.TestCase):
                 country="US", open=1.0, high=1.0, low=1.0, close=1.0,
             )
             repository.upsert_prices(connection, "effective_fed_funds_rate", pd.DataFrame([price]))
-            second_price = dict(price, base_date=date(2024, 1, 2))
+            # A distinct release timestamp on the same observation date is a
+            # separate version, not a collision on the instrument alone.
+            second_price = dict(price, release_date=date(2024, 1, 3), time=time(1))
             repository.upsert_prices(connection, "effective_fed_funds_rate", pd.DataFrame([second_price]))
             price["close"] = 2.0
             repository.upsert_prices(connection, "effective_fed_funds_rate", pd.DataFrame([price]))
@@ -122,6 +124,12 @@ class FedPolicyUpsertTests(unittest.TestCase):
                 connection.execute("SELECT COUNT(*), MAX(close) FROM fed_policy.effective_fed_funds_rate").fetchone(),
                 (2, 2.0),
             )
+            price_pk = connection.execute(
+                """SELECT constraint_column_names FROM duckdb_constraints()
+                   WHERE schema_name='fed_policy' AND table_name='effective_fed_funds_rate'
+                   AND constraint_type='PRIMARY KEY'"""
+            ).fetchone()[0]
+            self.assertEqual(price_pk, ["base_date", "release_date", "time", "time_zone", "symbol"])
 
             probability = dict(
                 base_date=date(2024, 1, 1), release_date=date(2024, 1, 2),
@@ -135,6 +143,14 @@ class FedPolicyUpsertTests(unittest.TestCase):
             self.assertEqual(
                 connection.execute("SELECT COUNT(*), MAX(probability) FROM fed_policy.meeting_probabilities").fetchone(),
                 (1, 0.75),
+            )
+            probability["release_date"] = date(2024, 1, 3)
+            probability["time"] = time(1)
+            probability["probability"] = 0.25
+            repository.upsert_probabilities(connection, pd.DataFrame([probability]))
+            self.assertEqual(
+                connection.execute("SELECT COUNT(*) FROM fed_policy.meeting_probabilities").fetchone()[0],
+                2,
             )
         finally:
             connection.close()

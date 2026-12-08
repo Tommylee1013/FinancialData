@@ -4,6 +4,7 @@ from pathlib import Path
 
 import duckdb
 import pandas as pd
+from src.dataloader.build_db import TABLE_KEYS, ensure_table_primary_key, upsert_table
 
 SCHEMA = "fed_policy"
 PRICE_COLUMNS = ["base_date", "release_date", "time", "time_zone", "symbol", "exchange", "country", "open", "high", "low", "close"]
@@ -29,6 +30,9 @@ class FedPolicyRepository:
             meeting_date date not null, contract_symbol varchar not null, scenario_bp integer not null,
             probability double not null, futures_price double, implied_rate double, effective_rate double
         )""")
+        for table in ("effective_fed_funds_rate", "fed_funds_futures", "meeting_probabilities"):
+            qualified = f"{SCHEMA}.{table}"
+            ensure_table_primary_key(connection, qualified, TABLE_KEYS[qualified])
 
     def meeting_dates(self, connection, start: str | None = None, extra_dates: list[str] | None = None) -> list[pd.Timestamp]:
         query = "select distinct base_date from macro.macro_data where upper(symbol) = 'FDTR'"
@@ -53,42 +57,17 @@ class FedPolicyRepository:
             return '"' + name.replace('"', '""') + '"'
 
         source_name = "_fed_incoming_frame"
-        stage = "_fed_incoming_batch"
         connection.register(source_name, frame)
         try:
             projection = ", ".join(
                 f"CAST({quote(name)} AS {dtype}) AS {quote(name)}" for name, dtype in columns
             )
-            connection.execute(f"CREATE TEMP TABLE {stage} AS SELECT {projection} FROM {source_name}")
-            try:
-                key_columns = ", ".join(quote(key) for key in keys)
-                null_check = " OR ".join(f"{quote(key)} IS NULL" for key in keys)
-                if connection.execute(f"SELECT 1 FROM {stage} WHERE {null_check} LIMIT 1").fetchone():
-                    raise ValueError(f"{table}: incoming data has a null key")
-                if connection.execute(
-                    f"SELECT 1 FROM {stage} GROUP BY {key_columns} HAVING COUNT(*) > 1 LIMIT 1"
-                ).fetchone():
-                    raise ValueError(f"{table}: incoming data has duplicate keys")
-                if connection.execute(
-                    f"SELECT 1 FROM {SCHEMA}.{table} GROUP BY {key_columns} HAVING COUNT(*) > 1 LIMIT 1"
-                ).fetchone():
-                    raise ValueError(f"{table}: existing data has duplicate keys; merge is unsafe")
-
-                join = " AND ".join(f"target.{quote(key)} = source.{quote(key)}" for key in keys)
-                nonkeys = [name for name, _ in columns if name not in keys]
-                changed = " OR ".join(
-                    f"target.{quote(name)} IS DISTINCT FROM source.{quote(name)}" for name in nonkeys
-                )
-                assignments = ", ".join(
-                    f"{quote(name)} = source.{quote(name)}" for name in nonkeys
-                )
-                connection.execute(f"""
-                    MERGE INTO {SCHEMA}.{table} AS target USING {stage} AS source ON {join}
-                    WHEN MATCHED AND ({changed}) THEN UPDATE SET {assignments}
-                    WHEN NOT MATCHED THEN INSERT BY NAME
-                """)
-            finally:
-                connection.execute(f"DROP TABLE {stage}")
+            upsert_table(
+                connection,
+                f"{SCHEMA}.{table}",
+                f"SELECT {projection} FROM {source_name}",
+                keys=keys,
+            )
         finally:
             connection.unregister(source_name)
         return len(frame)
@@ -101,10 +80,12 @@ class FedPolicyRepository:
         missing = set(PRICE_COLUMNS) - set(frame.columns)
         if missing:
             raise ValueError(f"Missing price columns: {sorted(missing)}")
-        return self._merge_frame(connection, table, frame, ("base_date", "symbol", "exchange"))
+        return self._merge_frame(
+            connection, table, frame, TABLE_KEYS[f"{SCHEMA}.{table}"]
+        )
 
     def upsert_probabilities(self, connection, frame: pd.DataFrame) -> int:
         return self._merge_frame(
             connection, "meeting_probabilities", frame,
-            ("base_date", "meeting_date", "contract_symbol", "scenario_bp"),
+            TABLE_KEYS[f"{SCHEMA}.meeting_probabilities"],
         )

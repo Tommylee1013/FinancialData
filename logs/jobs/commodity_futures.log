@@ -81,3 +81,10 @@
 2026-12-08 01:30:08 | WARNING | commodity_futures_job | TradingView did not return data for 8 contracts: ['CARBON', 'GF__ICEEUR', 'LIT', 'NICKEL', 'PB', 'SN', 'SR', 'ZINC']
 2026-12-08 01:30:14 | WARNING | commodity_futures_job | Duplicate normalized daily bars reduced to latest source timestamp | duplicate_rows=2432
 2026-12-08 01:30:15 | INFO | commodity_futures_job | Commodity futures persisted | parquet=data_warehouse/raw/commodity/index/commodity_futures.parquet | rows=363692 | symbols=45 | missing_symbols=['CARBON', 'GF__ICEEUR', 'LIT', 'NICKEL', 'PB', 'SN', 'SR', 'ZINC'] | db_rows_before=417125 | db_rows_after=417162
+2026-12-09 02:18:06 | INFO | commodity_futures_job | Starting commodity futures download.
+2026-12-09 02:18:06 | WARNING | commodity_futures_job | SYMBOL_RAW missing; falling back to SYMBOL for ['LIT']
+2026-12-09 02:18:06 | WARNING | commodity_futures_job | 동일 SYMBOL/EXCHANGE 메타데이터 중복 제거 | duplicate_rows=1
+2026-12-09 02:18:06 | INFO | commodity_futures_job | Commodity futures targets prepared | unique_contracts=53 | exchanges=['CAPITALCOM', 'CBOT', 'CMC', 'CME', 'COMEX', 'ICEEUR', 'ICEUS', 'LME', 'MCX', 'MYX', 'NCDEX', 'NYMEX', 'NZX', 'SHFE', 'TOCOM', 'ZCE']
+2026-12-09 02:20:33 | WARNING | commodity_futures_job | TradingView did not return data for 8 contracts: ['CARBON', 'GF__ICEEUR', 'LIT', 'NICKEL', 'PB', 'SN', 'SR', 'ZINC']
+2026-12-09 02:20:40 | WARNING | commodity_futures_job | Duplicate normalized daily bars reduced to latest source timestamp | duplicate_rows=2432
+2026-12-09 02:20:40 | INFO | commodity_futures_job | Commodity futures persisted | parquet=data_warehouse/raw/commodity/index/commodity_futures.parquet | rows=363727 | symbols=45 | missing_symbols=['CARBON', 'GF__ICEEUR', 'LIT', 'NICKEL', 'PB', 'SN', 'SR', 'ZINC'] | db_rows_before=417163 | db_rows_after=417209

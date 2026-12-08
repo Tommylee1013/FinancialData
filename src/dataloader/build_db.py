@@ -260,6 +260,15 @@ TABLE_KEYS = {
     FIXED_INCOME_TABLE: ("base_date", "release_date", "time", "time_zone", "symbol"),
     FIXED_INCOME_INDEX_TABLE: ("base_date", "release_date", "time", "time_zone", "symbol"),
     BEHAVIOR_TABLE: ("base_date", "release_date", "time", "time_zone", "symbol"),
+    # FedWatch price observations use the same full timestamped identity as
+    # every other time series. Probabilities additionally distinguish the
+    # FOMC meeting and target-rate scenario.
+    "fed_policy.effective_fed_funds_rate": ("base_date", "release_date", "time", "time_zone", "symbol"),
+    "fed_policy.fed_funds_futures": ("base_date", "release_date", "time", "time_zone", "symbol"),
+    "fed_policy.meeting_probabilities": (
+        "base_date", "release_date", "time", "time_zone",
+        "meeting_date", "contract_symbol", "scenario_bp",
+    ),
 }
 
 # ============================================================
@@ -403,10 +412,11 @@ def quote_identifier(name: str) -> str:
 def ensure_table_primary_key(
     connection: duckdb.DuckDBPyConnection,
     table: str,
+    keys: tuple[str, ...] | None = None,
 ) -> None:
     """Create the configured physical primary key or verify it already exists."""
 
-    keys = TABLE_KEYS[table]
+    keys = keys or TABLE_KEYS[table]
     schema, name = table.split(".", 1)
     row = connection.execute(
         """
@@ -478,11 +488,12 @@ def upsert_table(
     connection: duckdb.DuckDBPyConnection,
     table: str,
     source_query: str,
+    keys: tuple[str, ...] | None = None,
 ) -> int:
     """Merge a validated batch without removing rows absent from the source."""
 
     stage = "_incoming_build_batch"
-    keys = TABLE_KEYS[table]
+    keys = keys or TABLE_KEYS[table]
 
     connection.execute(f"CREATE TEMP TABLE {stage} AS {source_query}")
     try:
@@ -509,7 +520,7 @@ def upsert_table(
 
         if not exists:
             connection.execute(f"CREATE TABLE {table} AS SELECT * FROM {stage}")
-            ensure_table_primary_key(connection, table)
+            ensure_table_primary_key(connection, table, keys)
             inserted = connection.execute(f"SELECT COUNT(*) FROM {stage}").fetchone()[0]
             LOGGER.info("Table initialized | table=%s | inserted=%d", table, inserted)
         else:
